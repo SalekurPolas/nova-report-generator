@@ -15,6 +15,35 @@ composer require salekur/nova-report-generator
 ```
 
 
+## Register the Tool
+Register the tool in the `tools` method of your `app/Providers/NovaServiceProvider.php`:
+
+```php
+use Salekur\NovaReportGenerator\NovaReportGenerator;
+
+/**
+ * Get the tools that should be listed in the Nova sidebar.
+ *
+ * @return array
+ */
+public function tools() {
+    return [
+        new NovaReportGenerator,
+    ];
+}
+```
+
+> **Required.** If the tool is not registered here, opening the reporter page returns a **403 Forbidden** error, and its page and menu item are not loaded.
+
+You can limit who can use the tool with Nova's `canSee` method:
+
+```php
+(new NovaReportGenerator)->canSee(function ($request) {
+    return $request->user()->isAdmin();
+}),
+```
+
+
 ## Compatibility
 I have tested the following dependency versions.
 
@@ -160,10 +189,29 @@ return [
 ```
 
 
+## Troubleshooting
+
+**403 Forbidden when opening the reporter**
+The tool is not registered. Add `new NovaReportGenerator` to the `tools` method of your `NovaServiceProvider` (see [Register the Tool](#register-the-tool)). If you use `canSee`, check that the callback returns `true` for your user.
+
+**404 Not Found**
+- Make sure the tool is registered (see above). Without it, the tool's page is not loaded.
+- The tool lives under your Nova path. With the default config that's `/nova/reporter`. If you changed Nova's `path` (for example to `app`), it's `/app/reporter`.
+- If you changed `path` in `config/nova-reporter.php` or published the config, clear cached config and routes:
+  ```sh
+  php artisan config:clear
+  php artisan route:clear
+  ```
+
+
 ## Issues
 - Support for relational field is not yet complete.
 - If if have any other issues then let me know at [Issues](https://github.com/SalekurPolas/nova-report-generator/issues)
 
+
+## Contributing
+
+Contributions are welcome! Please open pull requests against the **`develop`** branch (`master` holds stable releases). Branch naming, commit style and checks are in [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## Credits
 - [Abdullah Al Maruf](https://github.com/maruf-abd)
