@@ -209,6 +209,10 @@ The tool is not registered. Add `new NovaReportGenerator` to the `tools` method 
 - If if have any other issues then let me know at [Issues](https://github.com/SalekurPolas/nova-report-generator/issues)
 
 
+## Contributing
+
+Contributions are welcome! Please open pull requests against the **`develop`** branch (`master` holds stable releases). Branch naming, commit style and checks are in [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+
 ## Credits
 - [Abdullah Al Maruf](https://github.com/maruf-abd)
 - [Shoriful Islam](https://github.com/ShorifulAkash)
