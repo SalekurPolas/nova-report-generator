@@ -15,7 +15,12 @@ class Authorize {
      */
     public function handle($request, $next) {
         $tool = collect(Nova::registeredTools())->first([$this, 'matchesTool']);
-        return optional($tool)->authorize($request) ? $next($request) : abort(403);
+
+        if (is_null($tool)) {
+            abort(403, 'Nova Report Generator is not registered. Add it to the tools() method of your NovaServiceProvider.');
+        }
+
+        return $tool->authorize($request) ? $next($request) : abort(403);
     }
 
     /**
